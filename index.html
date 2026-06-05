@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elena Ella — Content Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF8F4;
+    --ink: #0F0D0A;
+    --orange: #E8530A;
+    --grey: #EDEBE7;
+    --mid: #9A9690;
+    --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--orange);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .nav-tag {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 48px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 32px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 112px);
+    line-height: 0.92;
+    color: var(--ink);
+    margin-bottom: 40px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 0.78em;
+    color: var(--orange);
+    display: block;
+    line-height: 1.1;
+  }
+  .hero-sub {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--mid);
+    max-width: 360px;
+    margin-bottom: 56px;
+  }
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .scroll-line {
+    width: 48px; height: 1px;
+    background: var(--orange);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { width:48px; opacity:1; }
+    50% { width:72px; opacity:0.5; }
+  }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--grey);
+  }
+  .hero-graphic {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-graphic svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Strip */
+  .strip {
+    background: var(--orange);
+    padding: 18px 48px;
+    display: flex;
+    gap: 48px;
+    overflow: hidden;
+  }
+  .strip span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    white-space: nowrap;
+  }
+  .strip-dot { color: rgba(255,255,255,0.3) !important; }
+
+  /* Sections */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--orange); }
+  .section-rule {
+    width: 48px; height: 1.5px;
+    background: var(--orange);
+    margin-bottom: 40px;
+  }
+  .project-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .project-desc {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--mid);
+  }
+  .project-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .meta-item {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .meta-item span { color: var(--ink); font-weight: 500; }
+
+  /* ── SWIPE SLIDER ── */
+  .slider-outer {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    user-select: none;
+    width: 100%;
+  }
+  .slider-track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    transition: none;
+  }
+  .slide {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    transition: filter 0.4s ease, transform 0.5s ease;
+    filter: brightness(0.45) blur(3px) saturate(0.6);
+  }
+  .slide.active img {
+    filter: brightness(1) blur(0px) saturate(1);
+    transform: scale(1.0);
+  }
+  .slide:not(.active):hover img {
+    filter: brightness(0.75) blur(1.5px) saturate(0.8);
+    transform: scale(1.02);
+  }
+
+  /* Slider dots */
+  .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--grey);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dot.active {
+    background: var(--orange);
+    transform: scale(1.4);
+  }
+
+  /* Slider arrows */
+  .slider-arrows {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  .arrow {
+    width: 40px; height: 40px;
+    border: 1px solid var(--grey);
+    background: transparent;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .arrow:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--white);
+  }
+
+  /* Ads section */
+  .ads-section {
+    background: var(--ink);
+    padding: 120px 48px;
+  }
+  .ads-section .section-label { color: rgba(255,255,255,0.35); }
+  .ads-section .section-title { color: var(--white); }
+  .ads-section .section-rule { background: var(--orange); }
+  .ads-section .project-desc { color: rgba(255,255,255,0.4); }
+  .ads-section .meta-item { color: rgba(255,255,255,0.3); }
+  .ads-section .meta-item span { color: var(--white); }
+  .ad-wrap {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .ad-wrap img {
+    width: 100%;
+    display: block;
+    opacity: 1;
+    transition: transform 0.8s ease;
+  }
+  .ad-wrap:hover img { transform: scale(1.015); }
+
+  /* Feed section */
+  .feed-section {
+    background: var(--grey);
+    padding: 120px 48px;
+  }
+  .feed-wrap {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+  }
+  .feed-wrap img {
+    width: 100%;
+    display: block;
+    opacity: 1;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    padding: 80px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+  .footer-name em { font-style: italic; color: var(--orange); }
+  .footer-right { text-align: right; }
+  .footer-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.12);
+    letter-spacing: 0.1em;
+  }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  .disclaimer {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--mid);
+    opacity: 0.6;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--grey);
+    max-width: 680px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 100px 24px 56px; }
+    .hero-right { height: 60vw; }
+    section, .ads-section, .feed-section { padding: 80px 24px; }
+    .project-intro { grid-template-columns: 1fr; gap: 40px; }
+    .project-meta { align-items: flex-start; }
+    footer { flex-direction: column; gap: 32px; align-items: flex-start; padding: 60px 24px; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-name">Elena Ella</div>
+  <div class="nav-tag">Content Design · Social Media</div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-label reveal">Elena Ella · 2026</div>
+    <h1 class="hero-title reveal reveal-delay-1">
+      Creative
+      <em>Work.</em>
+    </h1>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Background -->
+        <rect width="600" height="800" fill="#EDEBE7"/>
+        <!-- Large circle -->
+        <circle cx="480" cy="200" r="320" fill="#E8530A" opacity="0.12"/>
+        <!-- Medium circle -->
+        <circle cx="120" cy="600" r="200" fill="#E8530A" opacity="0.08"/>
+        <!-- Orange block top right -->
+        <rect x="420" y="0" width="180" height="340" fill="#E8530A" opacity="0.18" rx="2"/>
+        <!-- Thin orange line -->
+        <rect x="0" y="390" width="260" height="2" fill="#E8530A" opacity="0.4"/>
+        <!-- Small square -->
+        <rect x="320" y="520" width="80" height="80" fill="#E8530A" opacity="0.15" rx="2"/>
+        <!-- Large ink rectangle bottom -->
+        <rect x="0" y="680" width="600" height="120" fill="#0F0D0A" opacity="0.06"/>
+        <!-- Dot grid subtle -->
+        <g opacity="0.06">
+          <circle cx="60" cy="100" r="3" fill="#0F0D0A"/>
+          <circle cx="120" cy="100" r="3" fill="#0F0D0A"/>
+          <circle cx="180" cy="100" r="3" fill="#0F0D0A"/>
+          <circle cx="60" cy="160" r="3" fill="#0F0D0A"/>
+          <circle cx="120" cy="160" r="3" fill="#0F0D0A"/>
+          <circle cx="180" cy="160" r="3" fill="#0F0D0A"/>
+          <circle cx="60" cy="220" r="3" fill="#0F0D0A"/>
+          <circle cx="120" cy="220" r="3" fill="#0F0D0A"/>
+          <circle cx="180" cy="220" r="3" fill="#0F0D0A"/>
+        </g>
+        <!-- Large text watermark -->
+        <text x="40" y="520" font-family="serif" font-size="180" fill="#E8530A" opacity="0.05" font-style="italic">EE</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- Fade bridge -->
+<div style="height:2px; background: linear-gradient(to right, var(--cream) 50%, var(--grey) 100%);"></div>
+
+<!-- Strip -->
+<div class="strip">
+  <span>Instagram Content</span>
+  <span class="strip-dot">·</span>
+  <span>Performance Ads</span>
+  <span class="strip-dot">·</span>
+  <span>Content Strategie</span>
+  <span class="strip-dot">·</span>
+  <span>Social Media Design</span>
+  <span class="strip-dot">·</span>
+  <span>B2B Kommunikation</span>
+  <span class="strip-dot">·</span>
+  <span>Feed Design</span>
+  <span class="strip-dot">·</span>
+  <span>Instagram Content</span>
+  <span class="strip-dot">·</span>
+  <span>Performance Ads</span>
+</div>
+
+<!-- Carousel Slider -->
+<section>
+  <div class="section-label reveal">Projekt · LohnWerk GmbH</div>
+  <div class="project-intro">
+    <div>
+      <h2 class="section-title reveal">Instagram<br><em>Carousel Serie</em></h2>
+      <div class="section-rule reveal"></div>
+      <p class="project-desc reveal">
+        Sechs-teilige Carousel-Serie für ein externes Lohnbüro. Entwickelt entlang einer klaren Argumentationskurve — von der Problemerkennung bis zur Anfrage.
+      </p>
+    </div>
+    <div class="project-meta reveal">
+      <div class="meta-item">Format <span>Instagram Carousel</span></div>
+      <div class="meta-item">Slides <span>6 Stück</span></div>
+      <div class="meta-item">Branche <span>B2B · Lohnbüro</span></div>
+      <div class="meta-item">Ziel <span>Lead Generation</span></div>
+    </div>
+  </div>
+
+  <div class="slider-outer reveal" id="sliderOuter">
+    <div class="slider-track" id="sliderTrack">
+      <div class="slide active" data-index="0"><img src="X1.PNG" alt="Slide 1" onload="this.classList.add('loaded')"></div>
+      <div class="slide" data-index="1"><img src="X2.PNG" alt="Slide 2" loading="lazy"></div>
+      <div class="slide" data-index="2"><img src="X3.PNG" alt="Slide 3" loading="lazy"></div>
+      <div class="slide" data-index="3"><img src="x4.PNG" alt="Slide 4" loading="lazy"></div>
+      <div class="slide" data-index="4"><img src="x5.PNG" alt="Slide 5" loading="lazy"></div>
+      <div class="slide" data-index="5"><img src="x6.PNG" alt="Slide 6" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="slider-arrows">
+    <button class="arrow" id="prevBtn">&#8592;</button>
+    <button class="arrow" id="nextBtn">&#8594;</button>
+  </div>
+  <div class="slider-dots" id="sliderDots">
+    <div class="dot active" data-index="0"></div>
+    <div class="dot" data-index="1"></div>
+    <div class="dot" data-index="2"></div>
+    <div class="dot" data-index="3"></div>
+    <div class="dot" data-index="4"></div>
+    <div class="dot" data-index="5"></div>
+  </div>
+  <p class="disclaimer reveal">
+    Alle gezeigten Arbeiten sind konzeptionelle Beispiele, die im Rahmen einer Portfolio-Zusammenarbeit entstanden sind. Enthaltene Zahlen, Preisangaben und statistische Werte basieren auf öffentlich verfügbaren Branchendurchschnittswerten und dienen ausschließlich als Beispielwerte. Sie stellen keine verifizierten Angaben des genannten Unternehmens dar und können individuell angepasst werden.
+  </p>
+</section>
+
+<!-- Ads -->
+<section class="ads-section">
+  <div class="section-label reveal">Projekt · LohnWerk GmbH</div>
+  <div class="project-intro">
+    <div>
+      <h2 class="section-title reveal">Meta Ad<br><em>Creatives</em></h2>
+      <div class="section-rule reveal"></div>
+      <p class="project-desc reveal">
+        Zwei Performance Ad Creatives für Instagram Story. Pain Hook und Challenger Brand Mechanic — entwickelt für maximale Thumb-Stop-Rate im B2B-Segment.
+      </p>
+    </div>
+    <div class="project-meta reveal">
+      <div class="meta-item">Format <span>Instagram Story</span></div>
+      <div class="meta-item">Varianten <span>2 Ads</span></div>
+      <div class="meta-item">Mechanik <span>Pain Hook · Challenger</span></div>
+      <div class="meta-item">Placement <span>Meta Ads</span></div>
+    </div>
+  </div>
+  <div class="ad-wrap reveal">
+    <img src="Ad.PNG" alt="Meta Ad Creatives" onload="this.classList.add('loaded')">
+  </div>
+</section>
+
+<!-- Feed Grid -->
+<section class="feed-section">
+  <div class="section-label reveal">Projekt · LohnWerk GmbH</div>
+  <div class="project-intro">
+    <div>
+      <h2 class="section-title reveal">30-Tage<br><em>Feed Vision</em></h2>
+      <div class="section-rule reveal"></div>
+      <p class="project-desc reveal">
+        Vollständige Feed-Übersicht für 30 Tage Instagram-Content. Jeder Post strategisch positioniert — mit klarer Rhythmik zwischen Datenposts, Zitaten und typografischen Statements.
+      </p>
+    </div>
+    <div class="project-meta reveal">
+      <div class="meta-item">Posts <span>30 Stück</span></div>
+      <div class="meta-item">Zeitraum <span>30 Tage</span></div>
+      <div class="meta-item">Formate <span>5 verschiedene</span></div>
+      <div class="meta-item">Strategie <span>Vollständig ausgearbeitet</span></div>
+    </div>
+  </div>
+  <div class="feed-wrap reveal">
+    <img src="Layout.PNG" alt="Instagram Feed Grid" onload="this.classList.add('loaded')">
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-name">Elena <em>Ella</em></div>
+  <div class="footer-right">
+    <div class="footer-tag">Freelance Content Creator</div>
+    <div class="footer-sub">Content Design · Social Media Strategy</div>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 }).observe = (() => {
+    const orig = IntersectionObserver.prototype.observe;
+    return function(target) { orig.call(this, target); };
+  })();
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => revealObs.observe(el));
+
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 150);
+    });
+  });
+
+  // Slider
+  const track = document.getElementById('sliderTrack');
+  const slides = Array.from(track.querySelectorAll('.slide'));
+  const dots = Array.from(document.querySelectorAll('.dot'));
+  const outer = document.getElementById('sliderOuter');
+  let current = 0;
+  function goTo(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  goTo(0);
+
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.index)));
+
+  // Click to activate slide
+  slides.forEach((s, i) => {
+    s.addEventListener('click', () => goTo(i));
+  });
+</script>
+</body>
+</html>
